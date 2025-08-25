@@ -1,0 +1,43 @@
+<ng-container>
+  <section class="w-100 p-4">
+    <span [routerLink]="['../product-list']" class="text-body" role="button"><i class="bi bi-arrow-left-short me-1"></i>Continue shopping</span>
+    <hr>
+    <h2>Your Cart</h2>
+    <ul>
+      @for (item of cartItems$ | async; track item.product.id) {
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div class="d-flex flex-row align-items-center">
+                <div class="pr-3">
+                  <img src="{{ item.product.image }}" class="img-fluid rounded-3" alt="{{ item.product.title }}" style="width: 65px;">
+                </div>
+                <div class="ms-3">
+                  <h5>{{ item.product.title }}</h5>
+                  <p class="small mb-0">{{ item.product.category }}</p>
+                </div>
+              </div>
+              <div class="d-flex flex-row align-items-center">
+                <div style="width: 50px;">
+                  <h5 class="fw-normal mb-0">x {{ item.quantity }}</h5>
+                </div>
+                <div style="width: 80px;">
+                  <h5 class="mb-0">{{ item.product.price | currency }}</h5>
+                </div>
+                <span role="button" style="color: #cecece;" (click)="reduceQuantity(item.product)"><i class="bi bi-trash"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </ul>
+    @if ((cartItems$ | async)?.length) {
+      <div class="d-flex justify-content-between align-items-start m-3 mb-3 mt-3">
+        <span role="button" class="badge bg-danger p-2" (click)="clearCart()">Clear Cart</span>
+      </div>
+    } @else {
+      <p class="mb-0">Your cart is empty.</p>
+    }
+  </section>
+</ng-container>
+

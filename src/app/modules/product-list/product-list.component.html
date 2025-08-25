@@ -1,0 +1,24 @@
+<ng-container>
+  <div class="p-2">
+    <div class="d-flex justify-content-end align-items-end m-3">
+      <span role="button" class="badge bg-info p-2" [routerLink]="['../cart']">View Cart</span>
+    </div>
+    <div class="row">
+      @for (product of products; track product.id) {
+        <div class="col">
+          <div class="card border-secondary mb-3" style="width: 18rem; height: 18rem;">
+            <img [src]="product.image" class="card-img-top m-2" alt="{{ product.title }}" style="max-width: 100px; max-height: 100px;">
+            <div class="card-body">
+              <h6 class="card-title">
+                <a [routerLink]="['/product', product.id]">{{ product.title }}</a>
+              </h6>
+              <p class="card-text">{{ product.price | currency }}</p>
+              <button class="btn btn-success form-control" (click)="addToCart(product)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</ng-container>
+

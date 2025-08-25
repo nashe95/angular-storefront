@@ -1,0 +1,22 @@
+<ng-container>
+  @if(product) {
+    <div class="p-3">
+      <span [routerLink]="['../../product-list']" class="text-body" role="button"><i class="bi bi-arrow-left-short me-1"></i>Continue shopping</span>
+      <hr>
+      <div class="mt-4">
+        <div class="row">
+          <div class="col-md-6">
+            <img [src]="product.image" class="img-fluid" alt="{{ product.title }}">
+          </div>
+          <div class="col-md-6">
+            <h2>{{ product.title }}</h2>
+            <p><strong>{{ product.price | currency }}</strong></p>
+            <p>{{ product.description }}</p>
+            <button class="btn btn-success" (click)="addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</ng-container>
+
